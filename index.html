@@ -560,6 +560,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 }
 
 @media (max-width:480px){ .a1-more figure:not(:first-child){display:none} }
+
+.a1-locked .lockplate{grid-column:1 / span 8;position:relative;aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#1c1915 0 14px,#211d18 14px 28px);border:1px solid var(--rule-2);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.a1-locked .lockplate .pl-tag{color:var(--muted)}
+.a1-locked .bars{display:grid;gap:10px;width:58%;margin-bottom:28px}
+.a1-locked .bars span{display:block;height:12px;background:#0b0a09;border:1px solid #2c2924}
+.a1-locked .bars span:nth-child(2){width:82%}.a1-locked .bars span:nth-child(4){width:64%}.a1-locked .bars span:nth-child(5){width:90%}
+.a1-locked .lockmsg{font-family:var(--disp);font-size:26px;letter-spacing:.02em;text-align:center;margin:0;color:var(--ink)}
+.a1-locked .lockmsg small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot,#ff5b36);margin-top:10px}
+@media (max-width:900px){.a1-locked .lockplate{grid-column:1 / -1}}
 </style>
 <script>
 /* motion is opt-in: no JS or reduced motion = static, complete page */
@@ -804,7 +813,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
     <div class="snow">
       <p class="snow-deck"><span class="lab hot">Snowskate sliding truck</span></p>
-      <p class="tagline">A new sliding-truck design for snowskates. A patent application is in preparation, so the design is not public yet.</p>
+      <div class="a1 a1-locked">
+        <div class="lockplate" role="img" aria-label="Design withheld: patent application in preparation">
+          <span class="pl-tag pl-tl">Next-generation sliding truck · Rev B</span>
+          <span class="pl-tag pl-tr"><i></i>Withheld</span>
+          <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="lockmsg">Design withheld<br><small>Patent application in preparation</small></p>
+        </div>
+        <div class="a1-side">
+          <span class="lab hot">The new design</span>
+          <h3>Rev B</h3>
+          <p class="tagline">My own next-generation sliding truck. It is far more involved than the earlier version, and a patent application is in preparation, so the design is not shown here.</p>
+          <div class="a1-num"><span class="n">5</span><span class="t">machined parts</span></div>
+          <dl class="spec">
+            <div><dt>Drawings</dt><dd>GB-standard, 8 sheets</dd></div>
+            <div><dt>Status</dt><dd>Drawings done, awaiting FEA, not yet made or tested</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="earlier">
+        <div class="earlier-txt">
+          <span class="lab">Earlier · built</span>
+          <h3>V1 / V2 — an improved version of Harri's design</h3>
+          <p class="small">Harri broke the snowskate world record with a 79 mph run. She shared her original sliding-truck design, which was then revised. V1 was a printed prototype. For V2 I had the parts CNC-machined in 6061 aluminium, hard-anodized, with UHMW-PE sliders, and assembled it.</p>
+          <p class="small muted">Harri reported that the sliding concept helped reduce chatter.</p>
+        </div>
+        <ul class="earlier-img">
+          <li><img src="img/snow_mounted_v1.jpg" alt="V1 printed prototype mounted on a deck" width="676" height="900"><span>V1 · printed prototype, mounted</span></li>
+          <li><img src="img/snow_parts_crop.jpg" alt="V2 CNC-machined aluminium parts and UHMW-PE sliders" width="228" height="380"><span>V2 · 6061 aluminium parts, UHMW-PE sliders</span></li>
+          <li><img src="img/snow_slider_crop.jpg" alt="V2 UHMW-PE slider close-up" width="360" height="300"><span>V2 · UHMW-PE slider</span></li>
+        </ul>
+      </div>
     </div>
 
     <div class="plates">
