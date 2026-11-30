@@ -617,9 +617,6 @@ details.more > summary .sum-l{color:var(--muted)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--panel)}
 .more-body .cap{font-size:13px;color:var(--muted);margin:8px 0 0}
-.expand-all{font-family:var(--disp);font-variation-settings:"wdth" 110;font-size:12px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--rule-2);min-height:44px;padding:0 16px;cursor:pointer;margin:-36px 0 28px auto;display:flex;align-items:center}
-.expand-all:hover{border-color:var(--ink)}
-.expand-all[hidden]{display:none}
 @supports selector(::details-content){
   @media (prefers-reduced-motion:no-preference){
     :root{interpolate-size:allow-keywords}
@@ -656,16 +653,12 @@ details.more > summary .sum-l{color:var(--muted)}
 
 /* also on the bench */
 .bench{margin-top:72px;padding-top:0;border-top:0}
-.bench > details.more{border-top:1px solid var(--rule-2)}
-.bench > details.more > summary{flex-wrap:wrap;column-gap:14px;row-gap:0}
-.bench > details.more > summary .lab{white-space:nowrap;margin:0;color:var(--ink)}
-.bench > details.more > summary .nw{white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
-.bench ul{margin-top:6px}
+.bench-cards{margin-top:6px}
 .bench .grp{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:4px}
 .bench .grp img{aspect-ratio:1/1}
 
 /* activities */
-.ab-list details.more{margin-top:0;border-top:0;border-bottom:1px solid var(--rule)}
+.activities{border-bottom:1px solid var(--rule)}
 .act-sum{display:flex;flex-direction:column;align-items:flex-start !important;gap:4px !important;padding:12px 0}
 .act-sum .act-roles{font-family:var(--serif);font-size:15px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--muted);font-variation-settings:normal;line-height:1.45}
 .act-sum .act-top{display:flex;gap:10px;align-items:center}
@@ -702,7 +695,6 @@ details.more > summary .sum-l{color:var(--muted)}
   .mw-stats .n{font-size:28px}
   .gal{gap:4px}
   .rec .mph{font-size:96px;margin-bottom:6px}
-  .expand-all{margin:-20px 0 20px auto}
   .bench{margin-top:40px}
   .bench ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
   .acts .r{font-size:15.5px}
@@ -726,9 +718,10 @@ a.zoom{display:block;cursor:zoom-in}
 .f-chk{margin:0;max-width:320px}
 .r-c{grid-column:1 / span 8;margin-top:72px}
 .r-c p{margin-bottom:8px}
-.r-more{grid-column:1 / -1;margin-top:40px}
-.r-more .more-body{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;align-items:end}
-.r-more img{width:100%;height:auto}
+.r-more{grid-column:1 / -1;margin:40px 0 0}
+.lab-photo{max-width:360px}
+.r-more img{display:block;width:100%;height:auto}
+.r-more figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:var(--muted)}
 /* publications: co-first author card */
 .feat-lab{display:block;margin-bottom:10px}
 .feat .eq{font-size:13.5px;color:var(--muted);margin:2px 0 6px}
@@ -750,7 +743,7 @@ a.zoom{display:block;cursor:zoom-in}
 .a1-compact .lockmsg small{font-size:10.5px;margin-top:6px}
 .a1-compact .pl-tag{font-size:9.5px;top:10px}
 .a1-compact .pl-tl{left:10px}.a1-compact .pl-tr{right:10px;top:auto;bottom:10px;padding:3px 7px}
-.earlier .earlier-img{max-width:760px}
+.earlier .earlier-img{grid-column:1 / -1;margin:20px 0 0;max-width:760px}
 .a1-compact .a1-side{grid-column:6 / span 7}
 .a1-compact .a1-side h3{font-size:22px;margin:6px 0 6px}
 .a1-compact .tagline{font-size:16px;line-height:1.5;margin-bottom:6px}
@@ -763,9 +756,15 @@ a.zoom{display:block;cursor:zoom-in}
 .plate.wide .lead-img{grid-row:1 / span 4;margin:0}
 .plate.wide > :not(.lead-img){grid-column:2}
 .bench{margin-top:48px}
-.bench .rich{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:8px 0 28px;list-style:none;padding:0}
+.bench .rich{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px;margin:8px 0 28px;list-style:none;padding:0}
 .bench .rich > li{border-top:1px solid var(--rule);padding-top:14px}
 .bench .rich h3{font-size:20px;margin:0 0 6px}
+.bench .rich .bench-thumb{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:12px;background:var(--panel)}
+.bench .rich .bench-thumb.lit{object-fit:contain;background:#f7f8fb;padding:6px}
+.bench .rich .bench-thumb.fea{object-fit:contain;padding:8px}
+.bench .rich > li > .small{font-size:14px;line-height:1.45;margin:0}
+.bench .rich > li > .more{margin-top:8px}
+.bench .rich > li > .more .more-body img{max-width:100%}
 .bench .rich .gal{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
 .bench .rich .gal img.lit{object-fit:contain;background:#f7f8fb;padding:4px}
 .bench .rich li span{display:inline;margin:0;font-size:inherit;line-height:inherit;color:inherit}
@@ -789,7 +788,6 @@ a.zoom{display:block;cursor:zoom-in}
   .res-line{font-size:17px;margin-bottom:20px}
   .f-chk{max-width:220px}
   .r-c{margin-top:52px}
-  .r-more .more-body{display:block}
   .r-more figcaption{margin-top:10px}
   .eng{row-gap:0}
   .e2 .stats .n{font-size:26px}
@@ -798,7 +796,7 @@ a.zoom{display:block;cursor:zoom-in}
   .a1-compact .a1-side{margin-top:16px}
   .plate.wide{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px}
   .plate.wide .lead-img{grid-row:1 / span 2;aspect-ratio:1/1}
-  .plate.wide details.more{grid-column:1 / -1}
+  .plate.wide .gal{grid-column:1 / -1}
   .bench .rich{grid-template-columns:1fr;gap:20px}
 }
 </style>
@@ -913,13 +911,10 @@ a.zoom{display:block;cursor:zoom-in}
         <p>Circuit and interface modifications, Teensy programming, controller bring-up and bench debugging on the lab's exoskeleton controller (Raspberry Pi expansion board, Teensy 4.1, CAN/UART).</p>
         <p>Sliding-block mechanisms and exoskeleton component redesign in Creo.</p>
       </div>
-      <details class="more r-more" id="lab-photo">
-        <summary>More from the lab · 1 photo <span class="chev">›</span></summary>
-        <div class="more-body">
-          <img src="img/exo_glass.jpg" alt="Hip exoskeleton experiment on a treadmill, seen from behind; a bystander's face is covered with a stained-glass mosaic" width="768" height="1024" loading="lazy">
-          <figcaption><span class="lab">Fig. 5</span>Hip exoskeleton experiment, BIROLAB. I also run EMG collection for the lab's hip-assistance studies.</figcaption>
-        </div>
-      </details>
+      <figure class="r-more lab-photo" id="lab-photo">
+        <img src="img/exo_glass.jpg" alt="Hip exoskeleton experiment on a treadmill, seen from behind; a bystander's face is covered with a stained-glass mosaic" width="768" height="1024" loading="lazy">
+        <figcaption><span class="lab">Fig. 5</span>Hip exoskeleton experiment, BIROLAB. I also run EMG collection for the lab's hip-assistance studies.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1095,7 +1090,6 @@ a.zoom{display:block;cursor:zoom-in}
 <section id="build">
   <div class="wrap">
     <header class="sh"><span class="idx">05</span><div class="sh-in"><h2>Things I Build</h2><span class="lab">CAD · CFD · prototypes</span></div></header>
-    <button class="expand-all" type="button" hidden>Expand all</button>
 
     <div class="snow">
       <p class="snow-deck"><span class="lab hot">Snowskate sliding truck</span></p>
@@ -1110,16 +1104,11 @@ a.zoom{display:block;cursor:zoom-in}
           <span class="mph">79<small>MPH</small></span>
           <a href="https://www.instagram.com/reel/DVfGEGLkZZw/" rel="noopener noreferrer" target="_blank">Watch the record run ↗</a>
         </div>
-        <details class="more">
-          <summary>Details · 3 photos <span class="chev">›</span></summary>
-          <div class="more-body">
-            <ul class="earlier-img">
-              <li><img src="img/snow_mounted_v1.jpg" alt="V1 printed prototype mounted on a deck" width="676" height="900" loading="lazy"><span>V1 · printed prototype, mounted</span></li>
-              <li><img src="img/snow_parts_crop.jpg" alt="V2 CNC-machined aluminium parts and UHMW-PE sliders" width="228" height="380" loading="lazy"><span>V2 · 6061 aluminium parts, UHMW-PE sliders</span></li>
-              <li><img src="img/snow_slider_crop.jpg" alt="V2 UHMW-PE slider close-up" width="360" height="300" loading="lazy"><span>V2 · UHMW-PE slider</span></li>
-            </ul>
-          </div>
-        </details>
+        <ul class="earlier-img">
+          <li><img src="img/snow_mounted_v1.jpg" alt="V1 printed prototype mounted on a deck" width="676" height="900" loading="lazy"><span>V1 · printed prototype, mounted</span></li>
+          <li><img src="img/snow_parts_crop.jpg" alt="V2 CNC-machined aluminium parts and UHMW-PE sliders" width="228" height="380" loading="lazy"><span>V2 · 6061 aluminium parts, UHMW-PE sliders</span></li>
+          <li><img src="img/snow_slider_crop.jpg" alt="V2 UHMW-PE slider close-up" width="360" height="300" loading="lazy"><span>V2 · UHMW-PE slider</span></li>
+        </ul>
       </div>
       <div class="a1 a1-locked a1-compact">
         <div class="lockplate" role="img" aria-label="Design withheld until the patent application is filed">
@@ -1147,55 +1136,62 @@ a.zoom{display:block;cursor:zoom-in}
         <img class="lead-img" src="img/aero_fluent_oblique.jpg" alt="ANSYS Fluent velocity vectors around the wing" width="1032" height="760" loading="lazy">
         <h3>Longboard aero wing</h3>
         <p class="small">Printed two-element wing, simulated in ANSYS Fluent (self-taught). Stopped after the final CFD showed little practical benefit.</p>
-        <details class="more">
-          <summary>Details · 3 photos <span class="chev">›</span></summary>
-          <div class="more-body">
-            <div class="gal">
-              <img src="img/aero_prototype_b.jpg" alt="Printed wing prototype on a longboard" width="750" height="1000" loading="lazy">
-              <img src="img/aero_prototype_a.jpg" alt="Printed wing prototype on a deck" width="360" height="480" loading="lazy">
-              <img src="img/aero_fluent_front.jpg" alt="ANSYS Fluent velocity vectors, front view" width="1120" height="699" loading="lazy">
-            </div>
-            <p class="cap">Fluent CFD (velocity vectors) · printed prototype</p>
-            <div class="proc">3D print · ANSYS Fluent CFD</div>
-          </div>
-        </details>
+        <div class="gal">
+          <img src="img/aero_prototype_b.jpg" alt="Printed wing prototype on a longboard" width="750" height="1000" loading="lazy">
+          <img src="img/aero_prototype_a.jpg" alt="Printed wing prototype on a deck" width="360" height="480" loading="lazy">
+          <img src="img/aero_fluent_front.jpg" alt="ANSYS Fluent velocity vectors, front view" width="1120" height="699" loading="lazy">
+        </div>
+        <p class="cap">Fluent CFD (velocity vectors) · printed prototype</p>
+        <div class="proc">3D print · ANSYS Fluent CFD</div>
       </article>
     </div>
 
     <div class="bench" id="bench">
-      <details class="more">
-        <summary><span class="lab">Also on the bench</span><span class="nw">Details · 12 photos <span class="chev">›</span></span></summary>
-        <div class="more-body">
-          <ul class="rich">
-            <li id="p13-pickup">
-              <h3>P-13 guitar pickup</h3>
-              <p class="small">CAD, CNC-machined SUS304 parts, coil winding. Prototype complete, testing pending.</p>
-              <div class="proc">CAD · CNC · SUS304 · coil winding</div>
-              <div class="gal"><img src="img/pickup_front.jpg" alt="P-13 guitar pickup, front" width="675" height="900" loading="lazy"><img src="img/pickup_oblique.jpg" alt="P-13 guitar pickup, oblique" width="675" height="900" loading="lazy"></div>
-              <p class="cap">SUS304, CNC</p>
-            </li>
-            <li id="makerworld">
-              <h3>MakerWorld</h3>
-              <div class="mw-stats">
-                <div><span class="n">7</span><span class="t">published models</span></div>
-                <div><span class="n">109</span><span class="t">different models printed successfully</span></div>
-                <div><span class="n">804</span><span class="t">print hours</span></div>
-              </div>
-              <div class="mw-badges"><span class="badge hot">Pioneer Maker</span><span class="badge">MakerWorld Guardian</span></div>
-              <p class="asof"><a href="https://makerworld.com/en/@sichen_liang233" rel="noopener noreferrer" target="_blank">makerworld.com/en/@sichen_liang233 ↗</a></p>
-              <div class="gal"><img class="lit" src="img/mw_railside_matrix.jpg" alt="RailSide variant matrix" width="1000" height="791" loading="lazy"><img src="img/mw_rack_1.jpg" alt="10-inch rack part" width="900" height="675" loading="lazy"><img src="img/mw_fan_2.jpg" alt="Rack part installed" width="675" height="900" loading="lazy"></div>
-              <p class="cap">RailSide pocket · fan mount in the rack</p>
-              <p class="small" style="margin-top:8px">RailSide and an 80 mm fan mount, published on MakerWorld.</p>
-            </li>
-          </ul>
-          <ul>
-            <li><div class="grp" style="--n:2"><img src="img/homemonitor_2.jpg" alt="Raspberry Pi home monitor" width="360" height="480" loading="lazy"><img src="img/homemonitor_1.jpg" alt="Raspberry Pi home monitor, open" width="360" height="480" loading="lazy"></div><span>Raspberry Pi home monitor</span></li>
-            <li><div class="grp" style="--n:3"><img src="img/deck_build.jpg" alt="Longboard deck build on a workbench" width="900" height="674" loading="lazy"><img src="img/deck_printed_part.jpg" alt="Deck with a printed part" width="900" height="1200" loading="lazy"><img src="img/truck_printed_part.jpg" alt="Printed part on a truck" width="759" height="537" loading="lazy"></div><span>Longboard deck build</span></li>
-            <li><img class="fea" src="img/bike_fea.jpg" alt="Bike frame FEA" width="900" height="454" loading="lazy"><span>Bike frame FEA, high-school independent study</span></li>
-            <li><img src="img/frc_robot.jpg" alt="FRC team robot" width="674" height="900" loading="lazy"><span>FRC team robot (team work)</span></li>
-          </ul>
-        </div>
-      </details>
+      <span class="lab">Also on the bench</span>
+      <ul class="rich bench-cards">
+        <li id="p13-pickup">
+          <img class="bench-thumb" src="img/pickup_front.jpg" alt="P-13 guitar pickup, front" width="675" height="900" loading="lazy">
+          <h3>P-13 guitar pickup</h3>
+          <p class="small">CAD, CNC-machined SUS304 parts, coil winding. Prototype complete, testing pending.</p>
+          <div class="proc">CAD · CNC · SUS304 · coil winding</div>
+          <details class="more"><summary>More photos <span class="chev">›</span></summary><div class="more-body"><img src="img/pickup_oblique.jpg" alt="P-13 guitar pickup, oblique" width="675" height="900" loading="lazy"><p class="cap">SUS304, CNC</p></div></details>
+        </li>
+        <li id="makerworld">
+          <img class="bench-thumb lit" src="img/mw_railside_matrix.jpg" alt="RailSide variant matrix" width="1000" height="791" loading="lazy">
+          <h3>MakerWorld</h3>
+          <p class="small">RailSide and an 80 mm fan mount, published on MakerWorld.</p>
+          <div class="mw-stats">
+            <div><span class="n">7</span><span class="t">published models</span></div>
+            <div><span class="n">109</span><span class="t">different models printed successfully</span></div>
+            <div><span class="n">804</span><span class="t">print hours</span></div>
+          </div>
+          <div class="mw-badges"><span class="badge hot">Pioneer Maker</span><span class="badge">MakerWorld Guardian</span></div>
+          <p class="asof"><a href="https://makerworld.com/en/@sichen_liang233" rel="noopener noreferrer" target="_blank">makerworld.com/en/@sichen_liang233 ↗</a></p>
+          <details class="more"><summary>More photos <span class="chev">›</span></summary><div class="more-body"><div class="gal"><img src="img/mw_rack_1.jpg" alt="10-inch rack part" width="900" height="675" loading="lazy"><img src="img/mw_fan_2.jpg" alt="Rack part installed" width="675" height="900" loading="lazy"></div><p class="cap">RailSide pocket · fan mount in the rack</p></div></details>
+        </li>
+        <li>
+          <img class="bench-thumb" src="img/homemonitor_2.jpg" alt="Raspberry Pi home monitor" width="360" height="480" loading="lazy">
+          <h3>Raspberry Pi home monitor</h3>
+          <p class="small">Raspberry Pi home monitor, open</p>
+          <details class="more"><summary>More photos <span class="chev">›</span></summary><div class="more-body"><img src="img/homemonitor_1.jpg" alt="Raspberry Pi home monitor, open" width="360" height="480" loading="lazy"></div></details>
+        </li>
+        <li>
+          <img class="bench-thumb" src="img/deck_build.jpg" alt="Longboard deck build on a workbench" width="900" height="674" loading="lazy">
+          <h3>Longboard deck build</h3>
+          <p class="small">Longboard deck build on a workbench</p>
+          <details class="more"><summary>More photos <span class="chev">›</span></summary><div class="more-body"><div class="gal"><img src="img/deck_printed_part.jpg" alt="Deck with a printed part" width="900" height="1200" loading="lazy"><img src="img/truck_printed_part.jpg" alt="Printed part on a truck" width="759" height="537" loading="lazy"></div></div></details>
+        </li>
+        <li>
+          <img class="bench-thumb fea" src="img/bike_fea.jpg" alt="Bike frame FEA" width="900" height="454" loading="lazy">
+          <h3>Bike frame FEA</h3>
+          <p class="small">Bike frame FEA, high-school independent study</p>
+        </li>
+        <li>
+          <img class="bench-thumb" src="img/frc_robot.jpg" alt="FRC team robot" width="674" height="900" loading="lazy">
+          <h3>FRC team robot</h3>
+          <p class="small">FRC team robot (team work)</p>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
@@ -1212,11 +1208,11 @@ a.zoom{display:block;cursor:zoom-in}
         <p class="ab-text">In the lab I run test sessions on the knee exoskeleton and build the software that turns EMG recordings into gait-cycle comparisons. Outside it I build things for going downhill: longboard parts, a snowskate truck, and an aero wing that the CFD talked me out of. I was vice president of the NYU Cycling Club and have raced longboards since high school.</p>
         <div class="ab-list">
           <dl>
-            <div><dt>Champion, 2023 Beijing Longboard Marathon (U18)</dt><dd>2023</dd></div>
+            <div><dt>Champion, 2023 Beijing Longboard Marathon (U18), 9th overall</dt><dd>2023</dd></div>
             <div><dt>7th, 2025 Reddish Knob Downhill (Open)</dt><dd>2025</dd></div>
           </dl>
-          <details class="more" id="activities">
-            <summary class="act-sum"><span class="act-top">Activities · Details <span class="chev">›</span></span><span class="act-roles">Vice President, NYU Cycling Club · FRC Team 5451 · Founder, school badminton club · Volunteer teacher, Changsha</span></summary>
+          <div class="activities" id="activities">
+            <div class="act-sum"><span class="act-top">Activities</span><span class="act-roles">Vice President, NYU Cycling Club · FRC Team 5451 · Founder, school badminton club · Volunteer teacher, Changsha</span></div>
             <ul class="acts">
               <li><div class="r">NYU Cycling Club, Vice President <span>09/2023 – Summer 2026</span></div>
                 <ul>
@@ -1230,7 +1226,7 @@ a.zoom{display:block;cursor:zoom-in}
               <li><div class="r">Volunteer teacher, Changsha <span>2021–2022</span></div>
                 <ul><li>Set up creative classes for school children</li></ul></li>
             </ul>
-          </details>
+          </div>
         </div>
       </div>
     </div>
@@ -1258,14 +1254,12 @@ a.zoom{display:block;cursor:zoom-in}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
   document.querySelectorAll('.sh,.pipe').forEach(function(el){io.observe(el)});
 })();
-/* details: open the item named in the URL hash; open all for printing; "Expand all" in Things I Build */
+/* details: open the item named in the URL hash; open all for printing */
 (function(){var all=function(r){return [].slice.call((r||document).querySelectorAll('details.more'))};
   function openHash(){var id=decodeURIComponent(location.hash.slice(1));var el=id&&document.getElementById(id);if(!el)return;
     var d=el.matches('details')?el:(el.closest('details')||el.querySelector('details.more'));if(d)d.open=true}
   openHash();addEventListener('hashchange',openHash);
   addEventListener('beforeprint',function(){all().forEach(function(d){d.open=true})});
-  var b=document.querySelector('.expand-all'),sec=document.getElementById('build');if(!b||!sec)return;b.hidden=false;
-  b.addEventListener('click',function(){var open=b.textContent==='Expand all';all(sec).forEach(function(d){d.open=open});b.textContent=open?'Collapse all':'Expand all'});
 })();
 /* GitHub panel: same-origin JSON; on failure the static link and numbers stay */
 (function(){var p=document.getElementById('github');if(!p||!window.fetch)return;
