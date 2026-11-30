@@ -707,6 +707,100 @@ details.more > summary .sum-l{color:var(--muted)}
   .bench ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
   .acts .r{font-size:15.5px}
 }
+
+/* ================= v5 ================= */
+.lp{background:#fff;padding:14px 14px 10px}
+.lp img{display:block;width:100%;height:auto}
+a.zoom{display:block;cursor:zoom-in}
+/* research layout: setup figure full width, then A, B (with results), C */
+#research .cols > *{grid-row:auto}
+#research .r-deck{grid-column:1 / span 9;margin-bottom:40px}
+.r-setup{grid-column:1 / -1;margin:0 0 72px}
+#research .r-a{grid-column:1 / span 6}
+#research .r-rel{grid-column:8 / span 5;margin-top:34px}
+#research .r-b{grid-column:1 / -1;margin-top:80px}
+.emg-res{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;margin-top:44px;align-items:start}
+.f-res{grid-column:1 / span 7;margin:0}
+.res-side{grid-column:8 / span 5}
+.res-line{font-family:var(--serif);font-size:20px;line-height:1.45;font-weight:350;margin:0 0 26px;padding-left:16px;border-left:2px solid var(--hot);font-variation-settings:"opsz" 24}
+.f-chk{margin:0;max-width:320px}
+.r-c{grid-column:1 / span 8;margin-top:72px}
+.r-c p{margin-bottom:8px}
+.r-more{grid-column:1 / -1;margin-top:40px}
+.r-more .more-body{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;align-items:end}
+.r-more img{width:100%;height:auto}
+/* publications: co-first author card */
+.feat-lab{display:block;margin-bottom:10px}
+.feat .eq{font-size:13.5px;color:var(--muted);margin:2px 0 6px}
+/* hero: first-author cell */
+.metrics a.fa .n{color:var(--hot)}
+/* engineering: gait first, Planespotter smaller */
+.eng{row-gap:80px}
+.e2{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end}
+.e2 .tagline{font-size:18px}
+.e2 .stats{margin:0 0 8px}
+.e2 .stats .n{font-size:38px}
+/* things I build: compact withheld card after V1/V2 */
+.earlier{margin-top:0;padding-top:0;border-top:0}
+.a1-compact{margin-top:48px;padding-top:24px;border-top:1px solid var(--rule-2);align-items:center}
+.a1-compact .lockplate{grid-column:1 / span 4;aspect-ratio:16/10}
+.a1-compact .lockplate .bars{width:64%;gap:7px;margin-bottom:14px}
+.a1-compact .lockplate .bars span{height:8px}
+.a1-compact .lockmsg{font-size:19px}
+.a1-compact .lockmsg small{font-size:10.5px;margin-top:6px}
+.a1-compact .pl-tag{font-size:9.5px;top:10px}
+.a1-compact .pl-tl{left:10px}.a1-compact .pl-tr{right:10px;top:auto;bottom:10px;padding:3px 7px}
+.earlier .earlier-img{max-width:760px}
+.a1-compact .a1-side{grid-column:6 / span 7}
+.a1-compact .a1-side h3{font-size:22px;margin:6px 0 6px}
+.a1-compact .tagline{font-size:16px;line-height:1.5;margin-bottom:6px}
+.a1-compact .a1-num{margin-top:8px;padding-top:8px}
+.a1-compact .a1-num .n{font-size:48px}
+.a1-compact .spec{margin-top:8px}
+.snow{margin-bottom:64px}
+.plates.one{grid-template-columns:1fr}
+.plate.wide{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:32px;align-items:start}
+.plate.wide .lead-img{grid-row:1 / span 4;margin:0}
+.plate.wide > :not(.lead-img){grid-column:2}
+.bench{margin-top:48px}
+.bench .rich{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:8px 0 28px;list-style:none;padding:0}
+.bench .rich > li{border-top:1px solid var(--rule);padding-top:14px}
+.bench .rich h3{font-size:20px;margin:0 0 6px}
+.bench .rich .gal{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.bench .rich .gal img.lit{object-fit:contain;background:#f7f8fb;padding:4px}
+.bench .rich li span{display:inline;margin:0;font-size:inherit;line-height:inherit;color:inherit}
+.bench .rich .mw-stats .n,.bench .rich .mw-stats .t{display:block}
+.bench .rich .mw-stats .n{font-family:var(--disp);font-variation-settings:"wdth" 106;font-weight:500;font-size:34px;line-height:1;letter-spacing:-.03em}
+.bench .rich .mw-stats .t{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.bench .rich .badge{display:inline-block;font-size:11px;color:var(--ink)}
+.bench .rich .badge.hot{color:var(--hot)}
+@media (max-width:1100px){
+  #research .r-deck{grid-column:1 / -1}
+  .f-res{grid-column:1 / -1}.res-side{grid-column:1 / -1;margin-top:24px}
+  .e2{grid-template-columns:1fr}
+  .a1-compact .lockplate{grid-column:1 / span 5}.a1-compact .a1-side{grid-column:6 / span 7}
+}
+@media (max-width:720px){
+  .lp{padding:6px 6px 4px}
+  .r-setup{margin-bottom:44px}
+  #research .r-rel{margin-top:18px}
+  #research .r-b{margin-top:52px}
+  .emg-res{display:block;margin-top:28px}
+  .res-line{font-size:17px;margin-bottom:20px}
+  .f-chk{max-width:220px}
+  .r-c{margin-top:52px}
+  .r-more .more-body{display:block}
+  .r-more figcaption{margin-top:10px}
+  .eng{row-gap:0}
+  .e2 .stats .n{font-size:26px}
+  .a1-compact{display:block;margin-top:36px}
+  .a1-compact .lockplate{aspect-ratio:16/7}
+  .a1-compact .a1-side{margin-top:16px}
+  .plate.wide{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px}
+  .plate.wide .lead-img{grid-row:1 / span 2;aspect-ratio:1/1}
+  .plate.wide details.more{grid-column:1 / -1}
+  .bench .rich{grid-template-columns:1fr;gap:20px}
+}
 </style>
 <script>
 /* motion is opt-in: no JS or reduced motion = static, complete page */
@@ -760,8 +854,8 @@ details.more > summary .sum-l{color:var(--muted)}
 
     <div class="metrics rise r5">
       <a href="#publications"><span class="lab">Accepted</span><span class="n">2</span><span class="t">IEEE Transactions on Industrial Electronics · IEEE ROBIO 2026</span></a>
-      <a href="#publications"><span class="lab">Under review</span><span class="n">2<span class="plus">+</span>2</span><span class="t">IEEE Transactions on Cybernetics · ICORR · ISMR (first author) · one more</span></a>
-      <a href="#research"><span class="lab">EMG experiments</span><span class="n">20<sup>+</sup></span><span class="t">Lab EMG collection and analysis</span></a>
+      <a class="fa" href="#first-author"><span class="lab">Co-first author</span><span class="n">1</span><span class="t">ISMR, under review</span></a>
+      <a href="#research"><span class="lab">EMG</span><span class="n">20<sup>+</sup></span><span class="t">lab experiments: collection and analysis</span></a>
       <a href="#research"><span class="lab">Research assistant</span><span class="n"><small>since</small>10/2025</span><span class="t">Biomechatronics and Intelligent Robotics Lab, NYU · Dr. Hao Su</span></a>
     </div>
   </div>
@@ -772,17 +866,15 @@ details.more > summary .sum-l{color:var(--muted)}
   <div class="wrap">
     <header class="sh"><span class="idx">01</span><div class="sh-in"><h2>Research</h2><span class="lab">Hao Su's lab · NYU</span></div></header>
     <div class="cols">
-      <p class="r-deck">Research assistant, Biomechatronics and Intelligent Robotics Lab, NYU, with Dr. Hao Su since 10/2025. <em>Knee-exoskeleton testing</em> and EMG collection and analysis for 20+ experiments.</p>
-
-      <figure class="r-photo">
-        <img src="img/exo_glass.jpg" alt="Hip exoskeleton experiment on a treadmill, seen from behind; a bystander's face is covered with a stained-glass mosaic" width="768" height="1024">
-        <figcaption><span class="lab">Fig. 2</span>Hip exoskeleton experiment, BIROLAB. I also run EMG collection for the lab's hip-assistance studies.</figcaption>
+      <p class="r-deck">Research assistant, Biomechatronics and Intelligent Robotics Lab, NYU, with Dr. Hao Su since 10/2025. <em>Knee-exoskeleton testing</em> and EMG collection and analysis across 20+ lab experiments, including the hip-assistance studies.</p>
+      <figure class="r-setup">
+        <div class="lp"><a href="img/ismr_fig1.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/ismr_fig1.jpg" alt="Experimental setup: policy trained in simulation, control and actuation on the device, the hip exoskeleton on a stair climber, muscle sensor sites and electrode application" width="2000" height="982"></a></div>
+        <figcaption><span class="lab">Fig. 2</span>Experimental setup from the ISMR study: simulation-trained policy, control on the device, the exoskeleton on the stair climber, sEMG sites and electrode application. Photographs used with participant consent.</figcaption>
       </figure>
-
       <div class="r-a">
         <span class="lab hot tag">A — Testing</span>
         <h3>Knee exoskeleton testing</h3>
-        <p>I work on the knee exoskeleton's testing, and integrated the team's RL policy across Teensy firmware, Raspberry Pi control and the GUI, with regression tests on recorded walking data.</p>
+        <p>I work on the knee exoskeleton's testing, and integrated the team's RL policy across Teensy firmware, Raspberry Pi control and the GUI, with regression tests on recorded walking data. The integrated policy takes thigh-angle input while the paper's policy uses knee observations, so I added a recorded-walking regression test (submitted) and offline policy replay (merged); on-device left/right checks are still open.</p>
       </div>
       <div class="r-rel">
         <div class="related small">
@@ -790,7 +882,6 @@ details.more > summary .sum-l{color:var(--muted)}
           NOVA: Learning Knee Exoskeleton Assistance Without Gait-Phase Detection — <i>IEEE Transactions on Cybernetics</i>, under review. My role: testing and hardware integration.
         </div>
       </div>
-
       <div class="r-b">
         <span class="lab hot tag">B — Analysis</span>
         <h3>EMG analysis platform</h3>
@@ -802,7 +893,33 @@ details.more > summary .sum-l{color:var(--muted)}
           <li style="--i:3"><span class="lab">Compare</span><p>No Exo / Exo Off / Exo On</p></li>
           <li style="--i:4"><span class="lab">Output</span><p>Mean ± SD plots</p></li>
         </ol>
+        <div class="emg-res">
+          <figure class="f-res">
+            <div class="lp"><a href="img/ismr_fig4_c.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/ismr_fig4_c.jpg" alt="Ensemble-mean %MVC over the stair cycle for GMAX, ST, BF and VL, No Exo versus Exo On" width="1061" height="826" loading="lazy"></a></div>
+            <figcaption><span class="lab">Fig. 3</span>Stair climbing, participant S1: ensemble-mean %MVC over the stair cycle. No Exo solid, Exo On dashed, ±1 SD shaded. From my co-first-author ISMR manuscript.</figcaption>
+          </figure>
+          <div class="res-side">
+            <p class="res-line">Across all muscle-cycles, whole-cycle activity with the device changed by −18.4 ± 16.3% for GMAX, −17.6 ± 6.7% for ST, −13.4 ± 5.1% for BF and −6.7 ± 18.6% for VL (mean ± SD across participants).</p>
+            <figure class="f-chk">
+              <div class="lp"><a href="img/ismr_fig3_c.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/ismr_fig3_c.jpg" alt="Three MVC recording traces: an accepted automatic window, an automatic window on an artifact, and the reviewed replacement window" width="816" height="1076" loading="lazy"></a></div>
+              <figcaption><span class="lab">Fig. 4</span>Data check: the automatic MVC window for one recording landed on a 12,877 µV artifact, above the 5,000 µV threshold; a reviewed window from a sustained contraction replaced it.</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
+      <div class="r-c">
+        <span class="lab hot tag">C — Hardware</span>
+        <h3>Hardware and integration</h3>
+        <p>Circuit and interface modifications, Teensy programming, controller bring-up and bench debugging on the lab's exoskeleton controller (Raspberry Pi expansion board, Teensy 4.1, CAN/UART).</p>
+        <p>Sliding-block mechanisms and exoskeleton component redesign in Creo.</p>
+      </div>
+      <details class="more r-more" id="lab-photo">
+        <summary>More from the lab · 1 photo <span class="chev">›</span></summary>
+        <div class="more-body">
+          <img src="img/exo_glass.jpg" alt="Hip exoskeleton experiment on a treadmill, seen from behind; a bystander's face is covered with a stained-glass mosaic" width="768" height="1024" loading="lazy">
+          <figcaption><span class="lab">Fig. 5</span>Hip exoskeleton experiment, BIROLAB. I also run EMG collection for the lab's hip-assistance studies.</figcaption>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -812,13 +929,15 @@ details.more > summary .sum-l{color:var(--muted)}
   <div class="wrap">
     <header class="sh"><span class="idx">02</span><div class="sh-in"><h2>Publications</h2><span class="lab">IEEE TIE · ROBIO · T-Cyb · ICORR · ISMR</span></div></header>
     <div class="cols"><div class="pubs">
-      <p class="psum"><b>2</b> accepted · <b>4</b> under review (1 first-author) · <b>1</b> in preparation</p>
+      <p class="psum"><b>2</b> accepted · <b>4</b> under review (1 co-first author) · <b>1</b> in preparation</p>
       <article class="feat" id="first-author">
+        <span class="lab hot feat-lab">Co-first author</span>
         <p class="pt">Evaluating Muscle Activity During Stair Climbing with a Portable Flexion-Extension Hip Exoskeleton</p>
-        <p class="pa"><b>Sichen Liang</b> (first author), with BIROLAB co-authors</p>
+        <p class="pa"><b>Sichen Liang</b>*, Shutong Zhong*, Juncheng Zhou, Bowen Zheng, Weibo Gao, Hao Su</p>
+        <p class="eq">*Equal contribution.</p>
         <p class="pv"><i>ISMR</i>, under review.</p>
         <p class="abs">Surface EMG of four lower-limb muscles during stair climbing, with the hip exoskeleton worn and powered versus without it, three participants.</p>
-        <p class="role"><span class="lab">My role</span>My own EMG study: data collection, processing and analysis.</p>
+        <p class="role"><span class="lab">My role</span>I designed the sEMG data checks (MVC reference review, muscle-specific cycle screening, device-contact artifact assessment) and wrote the automatic MVC window rule.</p>
       </article>
       <div class="pgroup">
         <span class="lab">Accepted</span>
@@ -830,7 +949,7 @@ details.more > summary .sum-l{color:var(--muted)}
           </li>
           <li>
             <p class="pt">Reinforcement Learning-Controlled Musculoskeletal Simulation Reveals Gait-Dependent Effects of Upper-Limb Active Drive on Walking and Running</p>
-            <p class="pa"><b>Sichen Liang</b> (sixth author), with BIROLAB co-authors</p>
+            <p class="pa"><b>Sichen Liang</b>, sixth author</p>
             <p class="pv"><i>IEEE ROBIO 2026</i>, accepted.</p>
           </li>
         </ol>
@@ -854,7 +973,7 @@ details.more > summary .sum-l{color:var(--muted)}
       </div>
       <div class="pgroup prep">
         <span class="lab">In preparation</span>
-        <ol><li><p class="pv">Hip exoskeleton phase-tracking manuscript, in preparation.</p></li></ol>
+        <ol><li><p class="pv">Hip exoskeleton phase-tracking manuscript, in preparation. Third author; EMG experiments and analysis.</p></li></ol>
       </div>
     </div></div>
   </div>
@@ -897,7 +1016,7 @@ details.more > summary .sum-l{color:var(--muted)}
           <div class="axis"><span></span><div><span>80%</span><span>85</span><span>90</span><span>95</span><span>100%</span></div></div>
           <div class="big17"><span class="n">17→<em>0</em></span><span class="t">same-plane duplicate spray-pass pairs</span></div>
         </div>
-        <figcaption><span class="lab">Fig. 3</span>Axis starts at 80%.</figcaption>
+        <figcaption><span class="lab">Fig. 6</span>Axis starts at 80%.</figcaption>
       </figure>
     </div>
 
@@ -916,21 +1035,6 @@ details.more > summary .sum-l{color:var(--muted)}
   <div class="wrap">
     <header class="sh"><span class="idx">04</span><div class="sh-in"><h2>Engineering &amp; Open Source</h2><span class="lab">3 projects</span></div></header>
     <div class="eng">
-      <div class="e2">
-        <div>
-          <span class="lab hot tag">Personal project · own data</span>
-          <h3>Planespotter</h3>
-          <p class="tagline">A Python service polls ADS-B feeds and identifies local overflights and LaGuardia approaches.</p>
-          <p class="muted small">Swift menu-bar app and WidgetKit widget; SQLite.</p>
-          <div class="stats">
-            <div><span class="n">18,986</span><span class="t">recorded aircraft passes</span></div>
-            <div><span class="n">3,251</span><span class="t">distinct aircraft identifiers</span></div>
-            <div><span class="n">209,268</span><span class="t">trajectory samples</span></div>
-          </div>
-          <p class="asof">Snapshot 2026-10-14. Private repository.</p>
-        </div>
-      </div>
-
       <div class="e3" id="pose-occlusion">
         <div>
           <span class="lab hot tag">Independent study · own result</span>
@@ -939,8 +1043,8 @@ details.more > summary .sum-l{color:var(--muted)}
           <p>Compared pose models on treadmill video under leg occlusion; ONNX/TensorRT deployment on ARM, with INT8 calibration tests and an evaluation pipeline with automated tests.</p>
         </div>
         <figure class="occ">
-          <div class="plate-w"><img src="img/occlusion_plot.jpg" alt="Plot: occlusion effect on pose tracking across YOLO generations and model sizes" width="2000" height="801" loading="lazy"></div>
-          <figcaption><span class="lab">Fig. 4</span>Occlusion effect on pose tracking across YOLO generations (v8 → 11 → 26) and model sizes (n → x). Thin lines: per-pass; thick: mean; band: bootstrap 95% CI, n = 4. Most combinations show no monotonic trend.</figcaption>
+          <div class="plate-w"><a href="img/occlusion_plot.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/occlusion_plot.jpg" alt="Plot: occlusion effect on pose tracking across YOLO generations and model sizes" width="2000" height="689" loading="lazy"></a></div>
+          <figcaption><span class="lab">Fig. 7</span>Occlusion effect on pose tracking across YOLO generations (v8 → 11 → 26) and model sizes (n → x). Thin lines: per-pass; thick: mean; band: bootstrap 95% CI, n = 4. Most combinations show no monotonic trend.</figcaption>
         </figure>
       </div>
 
@@ -966,6 +1070,23 @@ details.more > summary .sum-l{color:var(--muted)}
           </div>
         </div>
       </div>
+      <div class="e2">
+        <div>
+          <span class="lab hot tag">Personal project · own data</span>
+          <h3>Planespotter</h3>
+          <p class="tagline">A Python service polls ADS-B feeds and identifies local overflights and LaGuardia approaches.</p>
+          <p class="muted small">Swift menu-bar app and WidgetKit widget; SQLite.</p>
+        </div>
+        <div>
+          <div class="stats">
+            <div><span class="n">18,986</span><span class="t">recorded aircraft passes</span></div>
+            <div><span class="n">3,251</span><span class="t">distinct aircraft identifiers</span></div>
+            <div><span class="n">209,268</span><span class="t">trajectory samples</span></div>
+          </div>
+          <p class="asof">Snapshot 2026-10-14. Private repository.</p>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -978,25 +1099,6 @@ details.more > summary .sum-l{color:var(--muted)}
 
     <div class="snow">
       <p class="snow-deck"><span class="lab hot">Snowskate sliding truck</span></p>
-      <div class="a1 a1-locked">
-        <div class="lockplate" role="img" aria-label="Design withheld until the patent application is filed">
-          <span class="pl-tag pl-tl">Next-generation sliding truck · Rev B</span>
-          <span class="pl-tag pl-tr"><i></i>Withheld</span>
-          <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
-          <p class="lockmsg">Design withheld<br><small>Until the patent application is filed</small></p>
-        </div>
-        <div class="a1-side">
-          <span class="lab hot">The new design</span>
-          <h3>Rev B</h3>
-          <p class="tagline">My own next-generation sliding truck, and a genuinely different approach from the earlier version. I would love to walk through this intricate design here, but the details stay private until the patent application is filed.</p>
-          <div class="a1-num"><span class="n">5</span><span class="t">machined parts</span></div>
-          <dl class="spec">
-            <div><dt>Drawings</dt><dd>GB-standard, 8 sheets</dd></div>
-            <div><dt>Status</dt><dd>Drawings done, awaiting FEA, not yet made or tested</dd></div>
-          </dl>
-        </div>
-      </div>
-
       <div class="earlier" id="snow-v1v2">
         <div class="earlier-txt">
           <span class="lab">Earlier · built</span>
@@ -1019,12 +1121,30 @@ details.more > summary .sum-l{color:var(--muted)}
           </div>
         </details>
       </div>
+      <div class="a1 a1-locked a1-compact">
+        <div class="lockplate" role="img" aria-label="Design withheld until the patent application is filed">
+          <span class="pl-tag pl-tl">Next-generation sliding truck · Rev B</span>
+          <span class="pl-tag pl-tr"><i></i>Withheld</span>
+          <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="lockmsg">Design withheld<br><small>Until the patent application is filed</small></p>
+        </div>
+        <div class="a1-side">
+          <span class="lab hot">The new design</span>
+          <h3>Rev B</h3>
+          <p class="tagline">My own next-generation sliding truck, and a genuinely different approach from the earlier version. I would love to walk through this intricate design here, but the details stay private until the patent application is filed.</p>
+          <div class="a1-num"><span class="n">5</span><span class="t">machined parts</span></div>
+          <dl class="spec">
+            <div><dt>Drawings</dt><dd>GB-standard, 8 sheets</dd></div>
+            <div><dt>Status</dt><dd>Drawings done, awaiting FEA, not yet made or tested</dd></div>
+          </dl>
+        </div>
+      </div>
+
     </div>
 
-    <div class="plates">
-      <article class="plate" id="aero-wing">
+    <div class="plates one">
+      <article class="plate wide" id="aero-wing">
         <img class="lead-img" src="img/aero_fluent_oblique.jpg" alt="ANSYS Fluent velocity vectors around the wing" width="1032" height="760" loading="lazy">
-        <span class="lab pno">Plate 2</span>
         <h3>Longboard aero wing</h3>
         <p class="small">Printed two-element wing, simulated in ANSYS Fluent (self-taught). Stopped after the final CFD showed little practical benefit.</p>
         <details class="more">
@@ -1040,46 +1160,34 @@ details.more > summary .sum-l{color:var(--muted)}
           </div>
         </details>
       </article>
-      <article class="plate" id="p13-pickup">
-        <img class="lead-img" src="img/pickup_front.jpg" alt="P-13 guitar pickup, front" width="675" height="900" loading="lazy">
-        <span class="lab pno">Plate 3</span>
-        <h3>P-13 guitar pickup</h3>
-        <p class="small">CAD, CNC-machined SUS304 parts, coil winding. Prototype complete, testing pending.</p>
-        <details class="more">
-          <summary>Details · 1 photo <span class="chev">›</span></summary>
-          <div class="more-body">
-            <div class="gal"><img src="img/pickup_oblique.jpg" alt="P-13 guitar pickup, oblique" width="675" height="900" loading="lazy"></div>
-            <p class="cap">SUS304, CNC</p>
-            <div class="proc">CAD · CNC · SUS304 · coil winding</div>
-          </div>
-        </details>
-      </article>
-      <article class="plate" id="makerworld">
-        <img class="lead-img lit" src="img/mw_railside_matrix.jpg" alt="RailSide variant matrix" width="1000" height="791" loading="lazy">
-        <span class="lab pno">Plate 4</span>
-        <h3>MakerWorld</h3>
-        <div class="mw-stats">
-          <div><span class="n">7</span><span class="t">published models</span></div>
-          <div><span class="n">109</span><span class="t">different models printed successfully</span></div>
-          <div><span class="n">804</span><span class="t">print hours</span></div>
-        </div>
-        <div class="mw-badges"><span class="badge hot">Pioneer Maker</span><span class="badge">MakerWorld Guardian</span></div>
-        <p class="asof"><a href="https://makerworld.com/en/@sichen_liang233" rel="noopener noreferrer" target="_blank">makerworld.com/en/@sichen_liang233 ↗</a></p>
-        <details class="more">
-          <summary>Details · 2 photos <span class="chev">›</span></summary>
-          <div class="more-body">
-            <div class="gal"><img src="img/mw_rack_1.jpg" alt="10-inch rack part" width="900" height="675" loading="lazy"><img src="img/mw_fan_2.jpg" alt="Rack part installed" width="675" height="900" loading="lazy"></div>
-            <p class="cap">RailSide pocket · fan mount in the rack</p>
-            <p class="small" style="margin-top:8px">RailSide and an 80 mm fan mount, published on MakerWorld.</p>
-          </div>
-        </details>
-      </article>
     </div>
 
     <div class="bench" id="bench">
       <details class="more">
-        <summary><span class="lab">Also on the bench</span><span class="nw">Details · 7 photos <span class="chev">›</span></span></summary>
+        <summary><span class="lab">Also on the bench</span><span class="nw">Details · 12 photos <span class="chev">›</span></span></summary>
         <div class="more-body">
+          <ul class="rich">
+            <li id="p13-pickup">
+              <h3>P-13 guitar pickup</h3>
+              <p class="small">CAD, CNC-machined SUS304 parts, coil winding. Prototype complete, testing pending.</p>
+              <div class="proc">CAD · CNC · SUS304 · coil winding</div>
+              <div class="gal"><img src="img/pickup_front.jpg" alt="P-13 guitar pickup, front" width="675" height="900" loading="lazy"><img src="img/pickup_oblique.jpg" alt="P-13 guitar pickup, oblique" width="675" height="900" loading="lazy"></div>
+              <p class="cap">SUS304, CNC</p>
+            </li>
+            <li id="makerworld">
+              <h3>MakerWorld</h3>
+              <div class="mw-stats">
+                <div><span class="n">7</span><span class="t">published models</span></div>
+                <div><span class="n">109</span><span class="t">different models printed successfully</span></div>
+                <div><span class="n">804</span><span class="t">print hours</span></div>
+              </div>
+              <div class="mw-badges"><span class="badge hot">Pioneer Maker</span><span class="badge">MakerWorld Guardian</span></div>
+              <p class="asof"><a href="https://makerworld.com/en/@sichen_liang233" rel="noopener noreferrer" target="_blank">makerworld.com/en/@sichen_liang233 ↗</a></p>
+              <div class="gal"><img class="lit" src="img/mw_railside_matrix.jpg" alt="RailSide variant matrix" width="1000" height="791" loading="lazy"><img src="img/mw_rack_1.jpg" alt="10-inch rack part" width="900" height="675" loading="lazy"><img src="img/mw_fan_2.jpg" alt="Rack part installed" width="675" height="900" loading="lazy"></div>
+              <p class="cap">RailSide pocket · fan mount in the rack</p>
+              <p class="small" style="margin-top:8px">RailSide and an 80 mm fan mount, published on MakerWorld.</p>
+            </li>
+          </ul>
           <ul>
             <li><div class="grp" style="--n:2"><img src="img/homemonitor_2.jpg" alt="Raspberry Pi home monitor" width="360" height="480" loading="lazy"><img src="img/homemonitor_1.jpg" alt="Raspberry Pi home monitor, open" width="360" height="480" loading="lazy"></div><span>Raspberry Pi home monitor</span></li>
             <li><div class="grp" style="--n:3"><img src="img/deck_build.jpg" alt="Longboard deck build on a workbench" width="900" height="674" loading="lazy"><img src="img/deck_printed_part.jpg" alt="Deck with a printed part" width="900" height="1200" loading="lazy"><img src="img/truck_printed_part.jpg" alt="Printed part on a truck" width="759" height="537" loading="lazy"></div><span>Longboard deck build</span></li>
