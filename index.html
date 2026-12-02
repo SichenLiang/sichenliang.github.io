@@ -248,6 +248,7 @@ figcaption .lab{color:var(--hot);margin-right:8px}
 .tblock .v{font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
 footer{font-family:var(--disp);font-size:12px;color:var(--faint);padding:0 0 40px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px}
+footer .privacy{flex:1 1 320px;max-width:62ch}
 
 /* ---------- tablet ---------- */
 @media (max-width:1100px){
@@ -1297,7 +1298,7 @@ figcaption{max-width:62ch}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Sichen Liang</span><span>Last updated 2026-11-30</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Sichen Liang</span><span class="privacy">This page logs visits (IP address, page, referrer, device) on a server I run, to see who reads it. Kept 90 days, no cookies, not shared. Skipped if your browser sends Do Not Track or GPC.</span><span>Last updated 2026-12-02</span></div></footer>
 <script>
 (function(){var d=document.documentElement;if(!d.classList.contains('motion'))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
@@ -1322,6 +1323,38 @@ figcaption{max-width:62ch}
     d.weeks.forEach(function(w){w.forEach(function(x){var n=x[1],l=n<=0?0:n<=t[0]?1:n<=t[1]?2:n<=t[2]?3:4;h+='<i class="l'+l+'" title="'+x[0]+': '+n+'"></i>'})});
     g.innerHTML=h;p.dataset.state='ok';var box=p.querySelector('.gh-box');box.scrollLeft=box.scrollWidth;
   }).catch(function(){});
+})();
+</script>
+<!-- visit log: goes before </body>. Endpoint = Tailscale Funnel on prodesk1. -->
+<noscript><img src="https://prodesk1.taile6c425.ts.net/p.gif?p=/" alt="" width="1" height="1" style="position:absolute;left:-9999px"></noscript>
+<script>
+/* Visit log (see the note in the footer). No cookies; skipped when the browser sends GPC or Do Not Track.
+   Open the page once with ?me=1 on your own devices to leave them out of the digest (?me=0 undoes it). */
+(function(){
+  var E='https://prodesk1.taile6c425.ts.net/b',s=null,l=null;
+  try{s=sessionStorage;l=localStorage}catch(e){}
+  try{if(/[?&]me=1\b/.test(location.search))l.setItem('svme','1');if(/[?&]me=0\b/.test(location.search))l.removeItem('svme')}catch(e){}
+  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+  var me=0;try{me=l.getItem('svme')==='1'?1:0}catch(e){}
+  var vid;try{vid=s.getItem('svid')}catch(e){}
+  if(!vid){vid=Math.random().toString(36).slice(2,12);try{s.setItem('svid',vid)}catch(e){}}
+  var acc=0,since=document.visibilityState==='visible'?Date.now():0,depth=0,acted=false,engaged=false;
+  function dur(){return Math.round((acc+(since?Date.now()-since:0))/1000)}
+  function send(o){o.vid=vid;if(me)o.me=1;var b=JSON.stringify(o);
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(E,new Blob([b],{type:'text/plain'})))return}catch(e){}
+    try{fetch(E,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}
+  function measure(){var h=document.documentElement.scrollHeight||1;
+    depth=Math.max(depth,Math.min(100,Math.round((scrollY+innerHeight)/h*100)))}
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+  measure();
+  send({e:'view',p:location.pathname+location.hash,r:document.referrer,w:screen.width,h:screen.height,tz:tz,l:navigator.language});
+  addEventListener('scroll',function(){measure();if(scrollY>200)acted=true},{passive:true});
+  addEventListener('pointerdown',function(){acted=true},{passive:true});
+  addEventListener('keydown',function(){acted=true});
+  setInterval(function(){if(!engaged&&acted&&dur()>=15){engaged=true;send({e:'engaged',dur:dur(),depth:depth})}},5000);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden'){if(since){acc+=Date.now()-since;since=0}send({e:'leave',dur:dur(),depth:depth})}
+    else since=Date.now()});
 })();
 </script>
 </body>
