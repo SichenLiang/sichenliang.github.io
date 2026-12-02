@@ -849,6 +849,19 @@ figcaption{max-width:62ch}
 }
 /* P9 mobile nav tap targets, plate caption on phones */
 @media (max-width:720px){.nav{gap:0 16px}.nav a{display:inline-block;padding:9px 0}}
+/* aero wing: the four images in one row at one height, nothing cropped (2026-12-02) */
+.plate.strip{display:block}
+.strip-row{display:flex;gap:6px;margin-top:14px}
+.strip-row img{display:block;flex:var(--a) 1 0;width:0;min-width:0;height:auto;aspect-ratio:var(--a);background:var(--panel)}
+@media (max-width:720px){.strip-row{flex-wrap:wrap}.strip-row img{flex:0 0 calc(50% - 3px);width:calc(50% - 3px);aspect-ratio:1/1;object-fit:cover}}
+/* EMG results: summary line above, Fig. 3 and Fig. 4 side by side at one plate height (2026-12-02) */
+.emg-res{display:block}
+.emg-res .res-line{max-width:64ch}
+.emg-row{display:flex;gap:32px;align-items:flex-start}
+.emg-row figure{flex:var(--a) 1 28px;min-width:0;max-width:none;margin:0}
+@media (max-width:720px){.emg-row{display:block}.emg-row .f-chk{max-width:220px;margin-top:24px}}
+/* Bike FEA: white plate fills its frame like its row-mates */
+.bench .rich .bench-thumb.fea{background:#fff}
 </style>
 <script>
 /* motion is opt-in: no JS or reduced motion = static, complete page */
@@ -942,13 +955,13 @@ figcaption{max-width:62ch}
           <li style="--i:4"><span class="lab">Output</span><p>Mean ± SD plots</p></li>
         </ol>
         <div class="emg-res">
-          <figure class="f-res">
-            <div class="lp"><a href="img/ismr_fig4_c.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/ismr_fig4_c.jpg" alt="Ensemble-mean %MVC over the stair cycle for GMAX, ST, BF and VL, No Exo versus Exo On" width="1061" height="826" loading="lazy"></a></div>
-            <figcaption><span class="lab">Fig. 3</span>Stair climbing, participant S1: ensemble-mean %MVC over the stair cycle. No Exo solid, Exo On dashed, ±1 SD shaded. From my first-author ISMR manuscript.</figcaption>
-          </figure>
-          <div class="res-side">
-            <p class="res-line">Across all muscle-cycles, whole-cycle activity with the device changed by −18.4&nbsp;±&nbsp;16.3% for GMAX, −17.6&nbsp;±&nbsp;6.7% for ST, −13.4&nbsp;±&nbsp;5.1% for BF and −6.7&nbsp;±&nbsp;18.6% for VL (mean ± SD across participants).</p>
-            <figure class="f-chk">
+          <p class="res-line">Across all muscle-cycles, whole-cycle activity with the device changed by −18.4&nbsp;±&nbsp;16.3% for GMAX, −17.6&nbsp;±&nbsp;6.7% for ST, −13.4&nbsp;±&nbsp;5.1% for BF and −6.7&nbsp;±&nbsp;18.6% for VL (mean ± SD across participants).</p>
+          <div class="emg-row">
+            <figure class="f-res" style="--a:1.2845">
+              <div class="lp"><a href="img/ismr_fig4_c.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/ismr_fig4_c.jpg" alt="Ensemble-mean %MVC over the stair cycle for GMAX, ST, BF and VL, No Exo versus Exo On" width="1061" height="826" loading="lazy"></a></div>
+              <figcaption><span class="lab">Fig. 3</span>Stair climbing, participant S1: ensemble-mean %MVC over the stair cycle. No Exo solid, Exo On dashed, ±1 SD shaded. From my first-author ISMR manuscript.</figcaption>
+            </figure>
+            <figure class="f-chk" style="--a:0.7584">
               <div class="lp"><a href="img/ismr_fig3_c.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/ismr_fig3_c.jpg" alt="Three MVC recording traces: an accepted automatic window, an automatic window on an artifact, and the reviewed replacement window" width="816" height="1076" loading="lazy"></a></div>
               <figcaption><span class="lab">Fig. 4</span>Data check: the automatic MVC window for one recording landed on a 12,877 µV artifact, above the 5,000 µV threshold; a reviewed window from a sustained contraction replaced it.</figcaption>
             </figure>
@@ -1184,14 +1197,14 @@ figcaption{max-width:62ch}
     </div>
 
     <div class="plates one">
-      <article class="plate wide" id="aero-wing">
-        <img class="lead-img" src="img/aero_fluent_oblique.jpg" alt="ANSYS Fluent velocity vectors around the wing" width="1032" height="760" loading="lazy">
+      <article class="plate strip" id="aero-wing">
         <h3>Longboard aero wing</h3>
         <p class="small">Printed two-element wing, simulated in ANSYS Fluent (self-taught). Stopped after the final CFD showed little practical benefit.</p>
-        <div class="gal">
-          <img src="img/aero_prototype_b.jpg" alt="Printed wing prototype on a longboard" width="750" height="1000" loading="lazy">
-          <img src="img/aero_prototype_a.jpg" alt="Printed wing prototype on a deck" width="360" height="480" loading="lazy">
-          <img src="img/aero_fluent_front.jpg" alt="ANSYS Fluent velocity vectors, front view" width="1120" height="699" loading="lazy">
+        <div class="strip-row">
+          <img src="img/aero_fluent_oblique.jpg" alt="ANSYS Fluent velocity vectors around the wing" width="1023" height="760" style="--a:1.346" loading="lazy">
+          <img src="img/aero_fluent_front.jpg" alt="ANSYS Fluent velocity vectors, front view" width="1091" height="699" style="--a:1.561" loading="lazy">
+          <img src="img/aero_prototype_b.jpg" alt="Printed wing prototype on a longboard" width="750" height="1000" style="--a:0.75" loading="lazy">
+          <img src="img/aero_prototype_a.jpg" alt="Printed wing prototype on a deck" width="360" height="480" style="--a:0.75" loading="lazy">
         </div>
         <p class="cap">Fluent CFD (velocity vectors) · printed prototype</p>
         <div class="proc">3D print · ANSYS Fluent CFD</div>
