@@ -22,7 +22,7 @@
   --panel:#1a1814;
   --ink:#eee9df;
   --muted:#a1998a;
-  --faint:#6d665b;
+  --faint:#8a8275;
   --rule:#2c2924;
   --rule-2:#3d3932;
   --hot:#ff5b36;         /* signal vermilion: one accent, for data and figure marks */
@@ -803,6 +803,51 @@ a.zoom{display:block;cursor:zoom-in}
 .job-shot{margin:22px 0 0;max-width:520px}
 .job-shot img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
 .job-shot figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+/* ===== layout review fixes 2026-12-02 (typography review, scratchpad/review-typo) ===== */
+/* P1 tablet overflow */
+.gh{min-width:0}
+@media (max-width:1100px){.e3,.e1{grid-template-columns:minmax(0,1fr)}}
+/* P2 metrics strip */
+.metrics .n{white-space:nowrap}
+@media (max-width:1100px){.metrics .n{font-size:clamp(30px,3.9vw,40px)}}
+@media (min-width:721px) and (max-width:900px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics > :nth-child(2){border-right:0;margin-right:0}
+  .metrics > :nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media (max-width:720px){.metrics .n{font-size:clamp(26px,8vw,34px)}.metrics > :nth-child(n+3) .lab{display:block;min-height:2.8em}}
+/* P3 section headers on the 12-col grid */
+.sh{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+.sh .idx{grid-column:1 / span 2}
+.sh-in{grid-column:3 / -1}
+@media (max-width:1100px){.sh-in{display:block}.sh .sh-in .lab{display:block;padding:10px 0 0}}
+/* P4 captions */
+figcaption{max-width:62ch}
+.feat .abs,.feat .role{max-width:70ch}
+/* P5 research tail */
+@media (min-width:1101px){
+  #research .r-c{grid-column:1 / span 6}
+  #research .r-more{grid-column:8 / span 5;margin:72px 0 0}
+}
+/* P6 aero caption */
+.plate .cap{font-size:13.5px;line-height:1.45;color:var(--muted);margin:8px 0 0}
+@media (max-width:720px){.plate.wide .gal{margin-top:12px}.plate.wide .cap,.plate.wide .proc{grid-column:1 / -1}}
+/* P7 lock tag */
+@media (max-width:1180px){.a1-compact .pl-tr{display:none}}
+@media (max-width:1100px){.a1-compact .lockplate{padding:34px 0 14px}.a1-compact .pl-tl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 20px)}}
+/* P8 hero optical edge */
+@media (min-width:721px){h1 span:first-child{margin-left:-.04em}h1 span:last-child{margin-left:-.07em}}
+@media (max-width:720px){.a1-compact .lockplate{aspect-ratio:auto;padding:36px 0 16px}}
+@media (min-width:901px) and (max-height:880px){
+  .hero-grid{padding-top:20px;min-height:0}
+  h1{font-size:clamp(104px,16.5vh,158px);margin-bottom:18px}
+  .claim{font-size:24px}
+  .interest{max-width:none;margin-bottom:18px}
+  .metrics > a{padding:14px 24px 16px 0}
+  .metrics .n{font-size:38px;margin:4px 0}
+}
+/* P9 mobile nav tap targets, plate caption on phones */
+@media (max-width:720px){.nav{gap:0 16px}.nav a{display:inline-block;padding:9px 0}}
 </style>
 <script>
 /* motion is opt-in: no JS or reduced motion = static, complete page */
@@ -901,7 +946,7 @@ a.zoom{display:block;cursor:zoom-in}
             <figcaption><span class="lab">Fig. 3</span>Stair climbing, participant S1: ensemble-mean %MVC over the stair cycle. No Exo solid, Exo On dashed, ±1 SD shaded. From my first-author ISMR manuscript.</figcaption>
           </figure>
           <div class="res-side">
-            <p class="res-line">Across all muscle-cycles, whole-cycle activity with the device changed by −18.4 ± 16.3% for GMAX, −17.6 ± 6.7% for ST, −13.4 ± 5.1% for BF and −6.7 ± 18.6% for VL (mean ± SD across participants).</p>
+            <p class="res-line">Across all muscle-cycles, whole-cycle activity with the device changed by −18.4&nbsp;±&nbsp;16.3% for GMAX, −17.6&nbsp;±&nbsp;6.7% for ST, −13.4&nbsp;±&nbsp;5.1% for BF and −6.7&nbsp;±&nbsp;18.6% for VL (mean ± SD across participants).</p>
             <figure class="f-chk">
               <div class="lp"><a href="img/ismr_fig3_c.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/ismr_fig3_c.jpg" alt="Three MVC recording traces: an accepted automatic window, an automatic window on an artifact, and the reviewed replacement window" width="816" height="1076" loading="lazy"></a></div>
               <figcaption><span class="lab">Fig. 4</span>Data check: the automatic MVC window for one recording landed on a 12,877 µV artifact, above the 5,000 µV threshold; a reviewed window from a sustained contraction replaced it.</figcaption>
@@ -1034,7 +1079,7 @@ a.zoom{display:block;cursor:zoom-in}
 <!-- ================= ENGINEERING ================= -->
 <section id="engineering">
   <div class="wrap">
-    <header class="sh"><span class="idx">04</span><div class="sh-in"><h2>Engineering &amp; Open Source</h2><span class="lab">3 projects</span></div></header>
+    <header class="sh"><span class="idx">04</span><div class="sh-in"><h2>Engineering</h2><span class="lab">Open source · 3 projects</span></div></header>
     <div class="eng">
       <div class="e3" id="pose-occlusion">
         <div>
@@ -1178,13 +1223,11 @@ a.zoom{display:block;cursor:zoom-in}
         <li>
           <img class="bench-thumb" src="img/homemonitor_2.jpg" alt="Raspberry Pi home monitor" width="360" height="480" loading="lazy">
           <h3>Raspberry Pi home monitor</h3>
-          <p class="small">Raspberry Pi home monitor, open</p>
           <details class="more"><summary>More photos <span class="chev">›</span></summary><div class="more-body"><img src="img/homemonitor_1.jpg" alt="Raspberry Pi home monitor, open" width="360" height="480" loading="lazy"></div></details>
         </li>
         <li>
           <img class="bench-thumb" src="img/deck_build.jpg" alt="Longboard deck build on a workbench" width="900" height="674" loading="lazy">
           <h3>Longboard deck build</h3>
-          <p class="small">Longboard deck build on a workbench</p>
           <details class="more"><summary>More photos <span class="chev">›</span></summary><div class="more-body"><div class="gal"><img src="img/deck_printed_part.jpg" alt="Deck with a printed part" width="900" height="1200" loading="lazy"><img src="img/truck_printed_part.jpg" alt="Printed part on a truck" width="759" height="537" loading="lazy"></div></div></details>
         </li>
         <li>
