@@ -1342,13 +1342,14 @@ figcaption{max-width:62ch}
 <noscript><img src="https://prodesk1.taile6c425.ts.net/p.gif?p=/" alt="" width="1" height="1" style="position:absolute;left:-9999px"></noscript>
 <script>
 /* Visit log (see the note in the footer). No cookies; skipped when the browser sends GPC or Do Not Track.
-   Open the page once with ?me=1 on your own devices to leave them out of the digest (?me=0 undoes it). */
+   Open the page once with ?me=1 on your own devices: they then send nothing at all (?me=0 undoes it). */
 (function(){
   var E='https://prodesk1.taile6c425.ts.net/b',s=null,l=null;
   try{s=sessionStorage;l=localStorage}catch(e){}
   try{if(/[?&]me=1\b/.test(location.search))l.setItem('svme','1');if(/[?&]me=0\b/.test(location.search))l.removeItem('svme')}catch(e){}
   if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
   var me=0;try{me=l.getItem('svme')==='1'?1:0}catch(e){}
+  if(me)return; /* own device: send nothing (also avoids the browser's local-network prompt on tailnet devices) */
   var vid;try{vid=s.getItem('svid')}catch(e){}
   if(!vid){vid=Math.random().toString(36).slice(2,12);try{s.setItem('svid',vid)}catch(e){}}
   var acc=0,since=document.visibilityState==='visible'?Date.now():0,depth=0,acted=false,engaged=false;
