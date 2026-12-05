@@ -599,7 +599,11 @@ h1{margin-bottom:24px}
 .gh-box{margin-top:14px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding-bottom:6px}
 .gh-grid{display:grid;grid-template-rows:repeat(7,var(--c));grid-auto-flow:column;grid-auto-columns:var(--c);gap:var(--g);--c:11px;--g:3px;width:max-content}
 .gh-grid i{display:block;width:var(--c);height:var(--c);background:var(--panel);outline:1px solid rgba(238,233,223,.05);outline-offset:-1px}
-.gh-grid i.l1{background:rgba(255,91,54,.28)}.gh-grid i.l2{background:rgba(255,91,54,.5)}.gh-grid i.l3{background:rgba(255,91,54,.75)}.gh-grid i.l4{background:var(--hot)}
+.gh-grid i.l1{background:rgba(238,233,223,.2)}.gh-grid i.l2{background:rgba(238,233,223,.4)}.gh-grid i.l3{background:rgba(238,233,223,.65)}.gh-grid i.l4{background:var(--ink)}
+.gh-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;font-family:var(--disp);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gh-leg span{display:inline-flex;align-items:center;gap:5px}
+.gh-leg i{display:inline-block;width:11px;height:11px;background:var(--panel);outline:1px solid rgba(238,233,223,.12);outline-offset:-1px}
+.gh-leg i.l1{background:rgba(238,233,223,.2)}.gh-leg i.l2{background:rgba(238,233,223,.4)}.gh-leg i.l3{background:rgba(238,233,223,.65)}.gh-leg i.l4{background:var(--ink)}
 .gh-grid i.pad{visibility:hidden}
 .gh .asof{margin-top:8px}
 .gh[data-state="ok"] .gh-fallback{display:none}
@@ -862,6 +866,29 @@ figcaption{max-width:62ch}
 @media (max-width:720px){.emg-row{display:block}.emg-row .f-chk{max-width:220px;margin-top:24px}}
 /* Bike FEA: white plate fills its frame like its row-mates */
 .bench .rich .bench-thumb.fea{background:#fff}
+/* print: light paper, dark ink; drop glows, overlays and the nav */
+@media print{
+  :root{--bg:#fff;--bg-2:#fff;--panel:#f5f3ef;--ink:#16140f;--muted:#4a453c;--faint:#5e584d;--rule:#d9d4ca;--rule-2:#bdb6a9;--hot:#b8371a}
+  @page{margin:14mm 12mm}
+  :root{color-scheme:light}
+  html,body{background:#fff!important;color:var(--ink)}
+  body{font-size:11pt}
+  *{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .top .nav,.hero::before,.shot .frame::after,.shot .tint,.contact::before,.call,.mocknote{display:none!important}
+  .shot img{filter:grayscale(1) contrast(1.05)}
+  .gh-grid i,.gh-leg i,.dt,.seg,.kicker::before,.pgroup > .lab::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .gh-grid i{outline-color:rgba(0,0,0,.08)}.gh-leg i{outline-color:rgba(0,0,0,.2)}
+  .gh-grid i.l1,.gh-leg i.l1{background:rgba(22,20,15,.2)}.gh-grid i.l2,.gh-leg i.l2{background:rgba(22,20,15,.4)}.gh-grid i.l3,.gh-leg i.l3{background:rgba(22,20,15,.65)}
+  .mosaic .cap{background:rgba(255,255,255,.9);color:var(--ink)}
+  .seg{background:linear-gradient(90deg,rgba(22,20,15,.35),var(--hot))}
+  .metrics{background:none}
+  a{text-decoration-color:var(--rule-2)}
+  figure,.feat,.pgroup li,.drow{break-inside:avoid-page}
+  h2,h3,.sh{break-after:avoid-page}
+  section{padding:28px 0 12px}
+  .sh{margin-bottom:24px}
+  .hero-grid{min-height:0}
+}
 </style>
 <script>
 /* motion is opt-in: no JS or reduced motion = static, complete page */
@@ -959,7 +986,7 @@ figcaption{max-width:62ch}
           <div class="emg-row">
             <figure class="f-res" style="--a:1.2845">
               <div class="lp"><a href="img/emg_stair_mvc.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/emg_stair_mvc.jpg" alt="Ensemble-mean %MVC over the stair cycle for GMAX, ST, BF and VL, No Exo versus Exo On" width="1061" height="826" loading="lazy"></a></div>
-              <figcaption><span class="lab">Fig. 3</span>Stair climbing, participant S1: ensemble-mean %MVC over the stair cycle. Solid: without the exoskeleton; dashed: with it; band: ±1 SD.</figcaption>
+              <figcaption><span class="lab">Fig. 3</span>Stair climbing, participant S1: ensemble-mean %MVC (y-axis) over the stair cycle. Solid blue: without the exoskeleton; dashed brown: with it; band: ±1 SD.</figcaption>
             </figure>
             <figure class="f-chk" style="--a:0.7584">
               <div class="lp"><a href="img/emg_mvc_check.jpg" class="zoom" aria-label="Open full-size figure"><img src="img/emg_mvc_check.jpg" alt="Three MVC recording traces: an accepted automatic window, an automatic window on an artifact, and the reviewed replacement window" width="816" height="1076" loading="lazy"></a></div>
@@ -1125,6 +1152,7 @@ figcaption{max-width:62ch}
           <div class="gh-live">
             <p class="gh-head"><b data-gh="total"></b>contributions in the last year</p>
             <div class="gh-box"><div class="gh-grid" role="img" aria-label="GitHub contribution heatmap, last 53 weeks"></div></div>
+            <p class="gh-leg" aria-label="Legend: contributions per day"></p>
             <p class="asof">Updated <span data-gh="updated"></span> · <a href="https://github.com/SichenLiang">github.com/SichenLiang</a></p>
           </div>
         </div>
@@ -1310,7 +1338,7 @@ figcaption{max-width:62ch}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Sichen Liang</span><span class="privacy">This page logs visits (IP address, page, referrer, device) on a server I run, to see who reads it. Kept 90 days, no cookies, not shared. Skipped if your browser sends Do Not Track or GPC.</span><span>Last updated 2026-12-04</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Sichen Liang</span><span class="privacy">This page logs visits (IP address, page, referrer, device) on a server I run, to see who reads it. Kept 90 days, no cookies, not shared. Skipped if your browser sends Do Not Track or GPC.</span><span>Last updated 2026-12-05</span></div></footer>
 <script>
 (function(){var d=document.documentElement;if(!d.classList.contains('motion'))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
@@ -1333,7 +1361,10 @@ figcaption{max-width:62ch}
     var q=function(f){return nz.length?nz[Math.min(nz.length-1,Math.floor(f*nz.length))]:1},t=[q(.25),q(.5),q(.75)];
     var g=p.querySelector('.gh-grid'),h='';
     d.weeks.forEach(function(w){w.forEach(function(x){var n=x[1],l=n<=0?0:n<=t[0]?1:n<=t[1]?2:n<=t[2]?3:4;h+='<i class="l'+l+'" title="'+x[0]+': '+n+'"></i>'})});
-    g.innerHTML=h;p.dataset.state='ok';var box=p.querySelector('.gh-box');box.scrollLeft=box.scrollWidth;
+    g.innerHTML=h;
+    var lo=[1,t[0]+1,t[1]+1,t[2]+1],hi=[t[0],t[1],t[2],null],rg=function(a,b){return b===null?a+'+':a>=b?''+b:a+'\u2013'+b},L='One square = one day, newest at right. Contributions per day:<span><i></i>0</span>';
+    for(var k=0;k<4;k++){if(hi[k]!==null&&lo[k]>hi[k])continue;L+='<span><i class="l'+(k+1)+'"></i>'+rg(lo[k],hi[k])+'</span>'}
+    p.querySelector('.gh-leg').innerHTML=L;p.dataset.state='ok';var box=p.querySelector('.gh-box');box.scrollLeft=box.scrollWidth;
   }).catch(function(){});
 })();
 </script>
