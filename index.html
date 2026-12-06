@@ -34,7 +34,8 @@
   --max:1320px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;font-optical-sizing:auto;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--rule-2)}
@@ -95,7 +96,6 @@ h1 span:last-child{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .call .tx b{color:var(--hot);margin-right:8px;font-weight:700}
 .c1{left:16%;top:61%}
 .c2{left:93%;top:30%;flex-direction:row-reverse;transform:translateX(calc(-100% + 12px))}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(255,91,54,.25),0 0 22px rgba(255,91,54,.6)}50%{box-shadow:0 0 0 9px rgba(255,91,54,.08),0 0 30px rgba(255,91,54,.35)}}
 .shot figcaption{position:absolute;right:0;bottom:26px;z-index:2;max-width:300px;text-align:right;font-size:13.5px;line-height:1.45;color:var(--muted)}
 .shot figcaption .lab{color:var(--hot);margin-right:6px}
 
@@ -526,7 +526,7 @@ footer .privacy{flex:1 1 320px;max-width:62ch}
 :root{--t:1}
 @media (max-width:480px){:root{--t:.5}}
 @media (prefers-reduced-motion:no-preference){
-  /* 1. hero intro, first load only: photo push-in, callout lines draw in turn, then the name rises */
+  /* 1. hero intro, first load only: photo push-in, then callout lines draw in turn; the name is never hidden */
   html.motion.intro .shot .frame img{animation:v3push calc(1.9s * var(--t)) cubic-bezier(.2,.7,.2,1) both}
   html.motion.intro .call .dot{animation:v3fade calc(.2s * var(--t)) ease-out both}
   html.motion.intro .call .ln{animation:v3draw calc(.4s * var(--t)) ease-out both}
@@ -539,11 +539,9 @@ footer .privacy{flex:1 1 320px;max-width:62ch}
   html.motion.intro .c2 .dot{animation-delay:calc(.85s * var(--t))}
   html.motion.intro .c2 .ln{animation-delay:calc(.95s * var(--t))}
   html.motion.intro .c2 .tx{animation-delay:calc(1.3s * var(--t))}
-  html.motion.intro h1{animation:v3rise calc(.7s * var(--t)) cubic-bezier(.2,.7,.2,1) calc(1.2s * var(--t)) both}
   @keyframes v3push{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
   @keyframes v3draw{from{transform:scaleX(0)}to{transform:none}}
   @keyframes v3fade{from{opacity:0}to{opacity:1}}
-  @keyframes v3rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
   /* 2. EMG pipeline: a signal runs along the line and lights each node once */
   html.motion .pipe::before{clip-path:inset(0 100% 0 0)}
@@ -553,9 +551,6 @@ footer .privacy{flex:1 1 320px;max-width:62ch}
   @keyframes v3blip{35%{background:var(--hot);box-shadow:0 0 0 6px rgba(255,91,54,.22),0 0 18px rgba(255,91,54,.75)}}
   @keyframes v3lab{35%{color:var(--ink)}}
 
-  /* 3. section titles rise in once */
-  html.motion .sh h2{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-  html.motion .sh.in h2{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:no-preference) and (max-width:720px){
   html.motion .pipe::before{clip-path:inset(0 0 100% 0)}
@@ -1338,11 +1333,11 @@ figcaption{max-width:62ch}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Sichen Liang</span><span class="privacy">This page logs visits (IP address, page, referrer, device) on a server I run, to see who reads it. Kept 90 days, no cookies, not shared. Skipped if your browser sends Do Not Track or GPC.</span><span>Last updated 2026-12-05</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Sichen Liang</span><span class="privacy">This page logs visits (IP address, page, referrer, device) on a server I run, to see who reads it. Kept 90 days, no cookies, not shared. Skipped if your browser sends Do Not Track or GPC.</span><span>Last updated 2026-12-06</span></div></footer>
 <script>
 (function(){var d=document.documentElement;if(!d.classList.contains('motion'))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
-  document.querySelectorAll('.sh,.pipe').forEach(function(el){io.observe(el)});
+  document.querySelectorAll('.pipe').forEach(function(el){io.observe(el)});
 })();
 /* details: open the item named in the URL hash; open all for printing */
 (function(){var all=function(r){return [].slice.call((r||document).querySelectorAll('details.more'))};
