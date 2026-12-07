@@ -919,6 +919,39 @@ figcaption{max-width:62ch}
   .sh{margin-bottom:24px}
   .hero-grid{min-height:0}
 }
+/* ---- Debug one fault (interactive, simplified diagram) ---- */
+.db{grid-column:1 / -1}
+.db-say{list-style:none;margin:0 0 20px;padding:0;max-width:72ch}
+.db-say li{margin:0 0 8px}
+.db.live .db-say{display:grid}
+.db.live .db-say li{grid-area:1/1;visibility:hidden;margin:0}
+.db.live .db-say li.on{visibility:visible}
+.db-dia{display:grid;grid-template-columns:minmax(0,5fr) minmax(48px,3fr) minmax(0,5fr);max-width:860px}
+.db-dia>.lab{margin-bottom:10px}
+.db-p,.db-i{list-style:none;margin:0;padding:0;font-family:var(--disp);font-size:14px;line-height:1.25}
+.db-p li{height:52px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule-2)}
+.db-p li:last-child{border-bottom:1px solid var(--rule-2);color:var(--muted)}
+.db-p b{width:28px;height:28px;flex:none;display:grid;place-items:center;border:1px solid var(--rule-2);font-weight:600}
+.sq .db-w{height:260px}
+.db[data-s="0"] .db-w{visibility:hidden}
+.db-w path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.db.ok .db-w path{stroke:var(--hot);stroke-dasharray:none}
+.db-i{padding-top:52px}
+.db-i li{height:52px;display:flex;flex-direction:column;justify-content:center;padding-left:14px;border:1px solid var(--rule-2)}
+.db-i li+li{border-top:0}
+.db-i span{color:var(--muted);font-size:13px}
+.db-i .res{margin-top:26px;border:1px solid var(--ink)}
+.db.ok .db-i .res{border-color:var(--hot)}
+.db-c{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin-top:24px}
+.db-c>div{border-top:1px solid var(--rule-2);padding-top:12px;min-height:118px}
+.db-c p{margin:6px 0 0}
+.db-c .by{font-size:14px;line-height:1.4;color:var(--muted);margin-top:2px}
+.db-t{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.db-t button{font:500 14px/1 var(--disp);color:var(--muted);background:none;border:1px solid var(--rule-2);padding:0 14px;min-height:44px;cursor:pointer}
+.db-t button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+@media (max-width:720px){.db-dia{grid-template-columns:minmax(0,5fr) 44px minmax(0,5fr)}.db-p li{gap:8px}.db-i li{padding-left:10px}.db-c{grid-template-columns:1fr;gap:14px}.db-c>div{min-height:112px}}
+@media (prefers-reduced-motion:no-preference){.db.live.ok .db-w path{stroke-dasharray:9 5;animation:dbflow .5s linear 5 forwards}@keyframes dbflow{to{stroke-dashoffset:-14}}}
+@media print{.db.live .db-say{display:block}.db.live .db-say li{visibility:visible;margin-bottom:8px}.db-c>div{min-height:0}.db{break-inside:avoid}}
 </style>
 <script>
 /* motion is opt-in: no JS or reduced motion = static, complete page */
@@ -1058,6 +1091,31 @@ figcaption{max-width:62ch}
       <figure class="r-more lab-photo" id="lab-photo">
         <img src="img/exo_glass.jpg" alt="Hip exoskeleton experiment on a treadmill, seen from behind; a bystander's face is covered with a stained-glass mosaic" width="768" height="1024" loading="lazy">
         <figcaption><span class="lab">Fig. 5</span>Hip exoskeleton experiment, BIROLAB. I also run EMG collection for the lab's hip-assistance studies.</figcaption>
+      </figure>
+      <figure class="sq db ok" id="debug-one-fault">
+        <span class="lab hot">Debug one fault</span>
+        <h4>Zero torque, working sensors</h4>
+        <p class="sq-in">A knee policy I was integrating gave no torque on the bench, and finding out why took two days. Step through how I tracked it down.</p>
+        <div class="sq-steps" role="group" aria-label="Debugging steps">
+          <button type="button" aria-pressed="false">1 Symptom</button><button type="button" aria-pressed="false">2 Test</button><button type="button" aria-pressed="false">3 Cause</button><button type="button" aria-pressed="true">4 Fix</button>
+        </div>
+        <ol class="db-say small" aria-live="polite">
+          <li>The torque command stayed at zero for both legs, and the screen called the right thigh sensor invalid. That reads like a broken sensor or cable.</li>
+          <li>Change one thing: where the firmware looks for the thigh sensors. Same firmware, same policy, nothing unplugged. With the ports they were actually in, both thigh signals came through, so the sensors were fine.</li>
+          <li>One setting answered two questions. The policy needs thigh angles, so my earlier version registered it as "hip", and "hip" also told the firmware to look in the hip device's ports. This was a knee device. With an input missing, the firmware held torque at zero, as it should.</li>
+          <li class="on">Split the two questions. The device setting says where the sensors are, and each algorithm says which angle it needs. Editing the hip port map would also have worked, but six other algorithms share it. A test checks that only this algorithm changed.</li>
+        </ol>
+        <div class="db-dia">
+          <span class="lab">Ports on the device</span><span></span><span class="lab">What the policy gets</span>
+          <ul class="db-p"><li><b>A</b>Left thigh</li><li><b>B</b>Right thigh</li><li><b>C</b>Left shank</li><li><b>D</b>Right shank</li><li><b>E</b>Empty</li></ul>
+          <svg class="db-w" viewBox="0 0 100 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C50 26 50 78 100 78"/><path d="M0 78C50 78 50 130 100 130"/></svg>
+          <ul class="db-i"><li>Left thigh angle<span>from port A</span></li><li>Right thigh angle<span>from port B</span></li><li class="res">Input check<span>passes</span></li></ul>
+        </div>
+        <div class="db-c">
+          <div><span class="lab">Where are the sensors?</span><p>Ports A and B</p><p class="by">Set by the device: "knee"</p></div>
+          <div><span class="lab">Which angle does the policy need?</span><p>Thigh angle</p><p class="by">Set by the algorithm itself</p></div>
+        </div>
+        <figcaption>Simplified diagram; port letters are placeholders. The comparison was run with power off and the motors disconnected. The policy is the team's.</figcaption>
       </figure>
     </div>
   </div>
@@ -1473,6 +1531,43 @@ figcaption{max-width:62ch}
     for(var k=0;k<4;k++){if(hi[k]!==null&&lo[k]>hi[k])continue;L+='<span><i class="l'+(k+1)+'"></i>'+rg(lo[k],hi[k])+'</span>'}
     p.querySelector('.gh-leg').innerHTML=L;p.dataset.state='ok';var box=p.querySelector('.gh-box');box.scrollLeft=box.scrollWidth;
   }).catch(function(){});
+})();
+</script>
+<script>
+/* Debug one fault: four states of one diagram, no data */
+(function(){
+  var f=document.getElementById('debug-one-fault');if(!f)return;
+  var b=[].slice.call(f.querySelectorAll('.sq-steps button')),say=f.querySelectorAll('.db-say li'),w=f.querySelectorAll('.db-w path'),
+      inp=f.querySelectorAll('.db-i li span'),c=f.querySelectorAll('.db-c>div'),alt=false;
+  function card(el,h,p,by){el.innerHTML='<span class="lab">'+h+'</span><p>'+p+'</p>'+(by?'<p class="by">'+by+'</p>':'')}
+  function dia(ok){
+    f.classList.toggle('ok',ok);
+    w[0].setAttribute('d',ok?'M0 26C50 26 50 78 100 78':'M0 130C50 130 50 78 100 78');
+    w[1].setAttribute('d',ok?'M0 78C50 78 50 130 100 130':'M0 234C50 234 50 130 100 130');
+    inp[0].textContent=ok?'from port A':'port C: wrong sensor';
+    inp[1].textContent=ok?'from port B':'port E: nothing there';
+    inp[2].textContent=ok?'passes':'fails, torque held at 0';
+  }
+  function test(){
+    dia(alt);
+    c[0].innerHTML='<span class="lab">Look for the thighs in</span><div class="db-t" role="group" aria-label="Ports to read"><button type="button">C and E</button><button type="button">A and B</button></div>';
+    [].forEach.call(c[0].querySelectorAll('button'),function(x,i){x.setAttribute('aria-pressed',String(alt===!!i));
+      x.onclick=function(){alt=!!i;test();c[0].querySelectorAll('button')[i].focus()}});
+    card(c[1],'Result',alt?'Both thigh signals arrive':'No valid pair of thigh signals',alt?'Where the sensors were plugged in':'The default for "hip"');
+  }
+  function go(n){
+    f.dataset.s=n;
+    b.forEach(function(x,i){x.setAttribute('aria-pressed',String(i===n))});
+    [].forEach.call(say,function(x,i){x.classList.toggle('on',i===n)});
+    if(n===1){alt=false;test();return}
+    dia(n===3);
+    if(n===0){inp[0].textContent='not checked yet';inp[1].textContent='invalid';inp[2].textContent='torque held at 0';card(c[0],'On screen','Right thigh sensor: invalid');card(c[1],'Torque command','0 for both legs')}
+    else{card(c[0],'Where are the sensors?',n===3?'Ports A and B':'Ports C and E',n===3?'Set by the device: "knee"':'Set by "hip"');
+      card(c[1],'Which angle does the policy need?','Thigh angle',n===3?'Set by the algorithm itself':'Set by the same "hip"')}
+  }
+  b.forEach(function(x,i){x.onclick=function(){go(i)}});
+  addEventListener('beforeprint',function(){go(3)}); /* paper gets the final state and all four texts */
+  f.classList.add('live');go(0);
 })();
 </script>
 <!-- visit log: goes before </body>. Endpoint = Tailscale Funnel on prodesk1. -->
